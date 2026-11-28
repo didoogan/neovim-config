@@ -20,3 +20,16 @@ vim.opt.guicursor = {
   "a:blinkwait700-blinkon400-blinkoff250", -- blinking behavior
   "sm:block-blinkwait175-blinkon150-blinkoff150",
 }
+
+-- Ukrainian layout: use normal-mode hotkeys without switching to English
+local function escape(str)
+  return vim.fn.escape(str, [[;,"|\]])
+end
+local en = [[`qwertyuiop[]asdfghjkl;'zxcvbnm,.]]
+local uk = [[ʼйцукенгшщзхїфівапролджєячсмитьбю]]
+local en_shift = [[~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>]]
+local uk_shift = [[₴ЙЦУКЕНГШЩЗХЇФІВАПРОЛДЖЄЯЧСМИТЬБЮ]]
+vim.opt.langmap = vim.fn.join({
+  escape(uk_shift) .. ";" .. escape(en_shift),
+  escape(uk) .. ";" .. escape(en),
+}, ",")
