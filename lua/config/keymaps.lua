@@ -17,3 +17,14 @@ vim.keymap.set("n", "<leader>gw", "<cmd>DiffviewFileHistory %<cr>", {
 vim.keymap.set("n", "<leader>gW", "<cmd>DiffviewFileHistory<cr>", {
   desc = "Repository History (Diffview)",
 })
+
+vim.keymap.set("n", "]w", function()
+  local wrap = not vim.wo.wrap
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if vim.api.nvim_win_get_config(win).relative == "" then
+      vim.wo[win].wrap = wrap
+      vim.wo[win].linebreak = wrap
+    end
+  end
+  vim.notify("wrap " .. (wrap and "on" or "off"))
+end, { desc = "Toggle wrap/unwrap in all windows of tab" })
