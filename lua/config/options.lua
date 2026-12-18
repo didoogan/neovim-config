@@ -33,3 +33,6 @@ vim.opt.langmap = vim.fn.join({
   escape(uk_shift) .. ";" .. escape(en_shift),
   escape(uk) .. ";" .. escape(en),
 }, ",")
+
+-- PlatformIO CLI (`pio`) lives outside the shell PATH
+vim.env.PATH = vim.env.PATH .. ":" .. vim.fn.expand("~/.platformio/penv/bin")
