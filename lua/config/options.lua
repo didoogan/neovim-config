@@ -14,12 +14,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 vim.opt.guicursor = {
   "n-v-c:block", -- Normal, Visual, Command: block cursor
-  "i-ci-ve:ver25", -- Insert, Command Insert, Visual Ex: vertical bar cursor
+  "i-ci-ve:ver35-iCursor", -- Insert, Command Insert, Visual Ex: thicker vertical bar, bright color
   "r-cr:hor20", -- Replace modes: horizontal underline cursor
   "o:hor50", -- Operator-pending: half-height underline
   "a:blinkwait700-blinkon400-blinkoff250", -- blinking behavior
   "sm:block-blinkwait175-blinkon150-blinkoff150",
 }
+
+-- Bright insert-mode cursor (re-applied after every colorscheme load so themes can't reset it)
+local function set_cursor_hl()
+  vim.api.nvim_set_hl(0, "iCursor", { fg = "#1a1b26", bg = "#ff9e64" })
+end
+set_cursor_hl()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = set_cursor_hl })
 
 -- Ukrainian layout: use normal-mode hotkeys without switching to English
 local function escape(str)
